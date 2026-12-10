@@ -25,14 +25,14 @@ export default function BgRemoverPage() {
 
   const processFile = async (file: File) => {
     if (!file.type.startsWith('image/')) {
-      setError('Sirf image files (PNG, JPG, WebP) upload karo.');
+      setError('Please upload image files only (PNG, JPG, or WebP).');
       return;
     }
 
     setError(null);
     setLoading(true);
     setProgress(0);
-    setStatusText('AI engine is loading please wait...');
+    setStatusText('Loading AI engine, please wait...');
 
     if (originalUrl) URL.revokeObjectURL(originalUrl);
     if (resultUrl) URL.revokeObjectURL(resultUrl);
@@ -53,9 +53,9 @@ export default function BgRemoverPage() {
             const pct = Math.min(100, Math.round((current / total) * 100));
             setProgress(pct);
             if (key.includes('fetch')) {
-              setStatusText(`AI model download ho raha hai (1st time only): ${pct}%`);
+              setStatusText(`Downloading AI model (first time only): ${pct}%`);
             } else {
-              setStatusText(`Background remove ho raha hai: ${pct}%`);
+              setStatusText(`Removing background: ${pct}%`);
             }
           }
         },
@@ -66,7 +66,7 @@ export default function BgRemoverPage() {
       setStatusText('Done!');
     } catch (err) {
       console.error(err);
-      setError('Background remove karne mein error aaya. Chhoti ya dusri image try karo.');
+      setError('Failed to remove background. Please try a smaller or different image.');
     } finally {
       setLoading(false);
     }
@@ -326,10 +326,10 @@ export default function BgRemoverPage() {
               style={{ display: 'none' }}
             />
             <div style={{ fontSize: 16, fontWeight: 700, marginBottom: 6 }}>
-              Click to Upload ya Photo yahan Drag & Drop karo
+              Click to upload or drag and drop an image here
             </div>
             <div style={{ fontSize: 12, color: '#64748b' }}>
-              PNG, JPG, WebP supported — photo kahin upload nahi hoti, locally process hoti hai
+              Supports PNG, JPG, and WebP — images are processed locally in your browser and never uploaded
             </div>
           </div>
 
